@@ -1,27 +1,28 @@
-# RealChinese Legal Pages
+# Steady Hand Dev — Site Pages
 
-隐私政策与服务条款的公开页面（GitHub Pages 托管）。
+公开主页与法务页（GitHub Pages 托管）。
 
-- `privacy-policy.html` — Privacy Policy（English only, covers iOS + Google Play）
-- `terms-of-use.html` — Terms of Use（English only, covers iOS + Google Play）
+## 页面
 
-## 发布到 GitHub Pages（一次性）
+| 文件 | URL | 用途 |
+|---|---|---|
+| `index.html` | https://maplecode86.github.io/learncn-legal/ | **主页 / 作品集**。上半：Real Chinese（轮播截图 + 视频 + 获取链接）；下半：其它作品（YouTube 视频 + Upwork） |
+| `download/index.html` | https://maplecode86.github.io/learncn-legal/download/ | App 下载落地页，UTM → Google Play referrer |
+| `privacy-policy.html` | …/privacy-policy.html | Privacy Policy（English only） |
+| `terms-of-use.html` | …/terms-of-use.html | Terms of Use（English only） |
+| `support.html` | …/support.html | Support / 反馈入口 |
+| `assets/shots/` | — | 从演示视频抽取的 5 张真实应用截图，供主页轮播 |
 
-1. 在 GitHub 新建仓库 `learncn-legal`（公开）。
-2. 把本目录全部文件推上去（master 或 main 均可）：
-   ```bash
-   cd learncn-legal
-   git init
-   git add .
-   git commit -m "Add LearnCN legal pages"
-   git branch -M main
-   git remote add origin https://github.com/MapleCode86/learncn-legal.git
-   git push -u origin main
-   ```
-3. 仓库 Settings → Pages → Source 选 `main` 分支 `/ (root)`，保存。
-4. 几分钟后访问：
-   - https://maplecode86.github.io/learncn-legal/privacy-policy.html
-   - https://maplecode86.github.io/learncn-legal/terms-of-use.html
+## 主页维护
+
+- 换截图：替换 `assets/shots/01-*.jpg` ~ `05-*.jpg`（保持文件名即可，无需改 HTML）
+- 加作品：在 `index.html` 的 `#works` 区块复制一个 `<a class="work">` 卡片，改标题/链接/缩略图 ID
+- 播放量数字写在卡片里，更新时顺手改
+- App 状态：`index.html` 的 `.status` 那一行的文字
+
+## 发布到 GitHub Pages（一次性，已完成）
+
+仓库 Settings → Pages → Source 选 `main` 分支 `/ (root)`。推送后几分钟生效。
 
 ## 应用内链接常量（Assets/Scripts/AppConstants/AppConstants.cs）
 
